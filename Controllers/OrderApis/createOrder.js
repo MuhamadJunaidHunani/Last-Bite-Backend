@@ -11,7 +11,6 @@ const withLock = require("../../Utils/Lock");
 
 const money = (value) => Math.round(value * 100) / 100;
 
-// The first listing this buyer would now hold more of than one person may take
 const overLimit = async (buyer, listings, extra = () => 0) => {
   const orders = await OrderModel.find({ buyer, status: { $nin: RELEASED_STATUSES }, "items.listing": { $in: listings.map((listing) => listing._id) } });
   const held = (id) => orders.flatMap((order) => order.items).reduce((total, item) => total + (item.listing.equals(id) ? item.quantity : 0), 0);
@@ -46,8 +45,6 @@ const placeOrder = async (req, res) => {
   const tooMany = await overLimit(req.userId, listings, wanted);
   if (tooMany) return res.status(409).json(limitMessage(tooMany));
 
-  // Check and take each item in one step, so two people can never get the same food.
-  // If one of them is gone, give the others back.
   const taken = [];
   for (const listing of listings) {
     const quantity = wanted(listing);
@@ -96,7 +93,6 @@ const placeOrder = async (req, res) => {
     throw error;
   }
 
-  // Two orders sent at the same moment could both have passed the limit check
   const doubled = await overLimit(req.userId, listings);
   if (doubled) {
     if (await moveOrder(order._id, [status], "cancelled", { reason: "Sent twice" })) await releaseStock(taken);
@@ -115,7 +111,6 @@ const placeOrder = async (req, res) => {
   return res.status(201).json({ message: "Order placed", data: presentOrder(order, "buyer") });
 };
 
-// One order at a time per buyer, so pressing the button twice cannot order twice
 const createOrder = (req, res) => withLock(req.userId, () => placeOrder(req, res));
 
 module.exports = createOrder;

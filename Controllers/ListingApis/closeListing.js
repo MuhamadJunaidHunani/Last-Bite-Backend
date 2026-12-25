@@ -1,6 +1,5 @@
 const ListingModel = require("../../Models/ListingModel");
 
-// Stops new orders. Orders already placed stay.
 const closeListing = async (req, res) => {
   const listing = await ListingModel.findOneAndUpdate({ _id: req.params.id, seller: req.userId }, { status: "closed" }, { returnDocument: "after" });
 

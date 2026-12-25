@@ -3,14 +3,11 @@ const OrderModel = require("../Models/OrderModel");
 const notify = require("./Notify");
 const { orderNumber } = require("../Utils/Present");
 
-// Gives the food back so someone else can have it
 const releaseStock = (items) => Promise.all(items.map((item) => ListingModel.updateOne({ _id: item.listing }, { $inc: { remaining: item.quantity } })));
 
-// Moves an order only if it is still in one of the `from` statuses, so nothing happens twice
 const moveOrder = (id, from, status, extra = {}) =>
   OrderModel.findOneAndUpdate({ _id: id, status: { $in: from } }, { status, ...extra, $push: { history: { status, at: new Date() } } }, { returnDocument: "after" });
 
-// Orders the seller never answered before the pickup time passed
 const expireStale = async (filter) => {
   const stale = await OrderModel.find({ ...filter, status: "placed", collectBy: { $lt: new Date() } });
 

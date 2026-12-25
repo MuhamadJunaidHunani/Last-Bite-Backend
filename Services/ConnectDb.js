@@ -1,9 +1,7 @@
 const mongoose = require("mongoose");
 
 let attempt = null;
-// True after the first success; the driver reconnects by itself from then on
 let connected = false;
-// Why the last attempt failed, in words that are safe to show to anyone
 let problem = null;
 
 const describe = (error) => {
@@ -24,7 +22,6 @@ const open = async (uri) => {
   }
 };
 
-// Safe to call on every request: a serverless server may have to wait, or try again
 const connectDb = async (uri = process.env.MONGO_URI) => {
   if (connected) return true;
 

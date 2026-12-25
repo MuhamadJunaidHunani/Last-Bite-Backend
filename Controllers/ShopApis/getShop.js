@@ -4,7 +4,6 @@ const { presentShop, presentListing, publicPlace } = require("../../Utils/Presen
 const { distanceKm } = require("../../Utils/Distance");
 const { ROLES } = require("../../Utils/Roles");
 
-// A shop's page: who they are and what they have right now
 const getShop = async (req, res) => {
   const [seller, viewer] = await Promise.all([UserModel.findOne({ _id: req.params.id, role: ROLES.SELLER }), UserModel.findById(req.userId)]);
 

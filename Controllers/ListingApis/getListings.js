@@ -5,7 +5,6 @@ const { presentListing } = require("../../Utils/Present");
 const { recommendScore } = require("../../Utils/Ranking");
 const { FOOD_CATEGORIES, REASONS } = require("../../Utils/Constants");
 
-// "Near you" unless the buyer asks for another distance
 const DEFAULT_KM = 50;
 const FAR = Number.MAX_SAFE_INTEGER;
 
@@ -18,7 +17,6 @@ const sorters = {
   newest: (a, b) => b.createdAt - a.createdAt,
 };
 
-// What this buyer tends to like, used by the "Recommended" order
 const tasteOf = async (viewer) => {
   const past = await OrderModel.find({ buyer: viewer._id }).select("items.category").sort({ createdAt: -1 }).limit(20);
   return {
@@ -27,7 +25,6 @@ const tasteOf = async (viewer) => {
   };
 };
 
-// Food that can still be ordered, with the buyer's filters
 const getListings = async (req, res) => {
   const { q, category, reason, sellerType, mode, maxPrice, minDiscount, diet, avoid, delivery, maxKm, endsWithin, minQuantity = 1, sort } = req.filters;
   const now = Date.now();
@@ -63,7 +60,6 @@ const getListings = async (req, res) => {
   const city = viewer.location?.city?.toLowerCase();
   if (sort === "recommended") {
     const taste = await tasteOf(viewer);
-    // Without coordinates, food from the buyer's own city goes first
     const score = (item) => recommendScore(item, taste, now) + (viewer.location?.lat == null && item.seller.city?.toLowerCase() === city ? 1 : 0);
     items = items
       .map((item) => [score(item), item])

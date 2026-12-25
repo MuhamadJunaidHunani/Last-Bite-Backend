@@ -3,7 +3,6 @@ const { BUSINESS_TYPES, FOOD_CATEGORIES, FOOD_TAGS } = require("./Constants");
 
 const id = Joi.string().hex().length(24);
 
-// A small picture, already resized by the browser
 const picture = Joi.string()
   .max(700000)
   .pattern(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/)
@@ -15,7 +14,6 @@ const phone = Joi.string()
   .label("Phone number")
   .messages({ "string.pattern.base": "Enter a valid phone number" });
 
-// Buyers need only a city; a shop also needs the address people collect from
 const locationSchema = (address) =>
   Joi.object({
     address,

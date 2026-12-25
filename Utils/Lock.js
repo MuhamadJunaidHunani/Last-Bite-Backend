@@ -1,4 +1,3 @@
-// Runs tasks with the same key one after another (within this server process)
 const queues = new Map();
 
 const withLock = (key, task) => {

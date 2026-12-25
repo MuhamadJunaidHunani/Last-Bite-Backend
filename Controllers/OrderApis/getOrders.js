@@ -7,7 +7,6 @@ const populate = [
   { path: "seller", select: "business location" },
 ];
 
-// Buyers get the orders they placed, sellers the orders they received
 const getOrders = async (req, res) => {
   const filter = { [req.userRole === "seller" ? "seller" : "buyer"]: req.userId };
   await expireStale(filter);

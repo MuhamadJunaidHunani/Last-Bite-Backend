@@ -8,7 +8,6 @@ const taken = { message: "An account with this email already exists" };
 const signupUser = async (req, res) => {
   const { password, business, ...details } = req.body;
 
-  // Checked first so that no pictures are stored for a rejected signup
   if (await UserModel.exists({ email: details.email })) {
     return res.status(409).json(taken);
   }

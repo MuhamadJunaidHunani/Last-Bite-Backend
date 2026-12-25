@@ -4,7 +4,6 @@ const { STATUSES } = require("../Utils/OrderStatus");
 
 const ObjectId = mongoose.Schema.Types.ObjectId;
 
-// A copy of the listing at the time of ordering, so later edits do not change old orders
 const ItemSchema = new mongoose.Schema(
   {
     listing: { type: ObjectId, ref: "listing", required: true },
@@ -34,7 +33,6 @@ const OrderSchema = new mongoose.Schema(
     savings: Number,
     payment: { type: String, default: "cash" },
     status: { type: String, enum: STATUSES, required: true },
-    // The buyer shows this; the seller types it in to finish the order
     code: { type: String, required: true },
     readyFrom: Date,
     collectBy: Date,

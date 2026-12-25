@@ -1,4 +1,3 @@
-// Straight line distance in km, or null when either side has no coordinates
 const distanceKm = (from, to) => {
   if (from?.lat == null || to?.lat == null) return null;
 

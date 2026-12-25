@@ -12,7 +12,6 @@ const rateLimiter = rateLimit({
   limit: 300,
 });
 
-// Slows down password guessing: only failed attempts are counted
 const authLimiter = rateLimit({
   ...options,
   windowMs: 15 * 60 * 1000,

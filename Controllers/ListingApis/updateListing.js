@@ -2,7 +2,6 @@ const ListingModel = require("../../Models/ListingModel");
 const UserModel = require("../../Models/UserModel");
 const { pictureFor } = require("../../Services/Listings");
 
-// "quantity" here means how many are available now; what was already ordered stays counted
 const updateListing = async (req, res) => {
   const listing = await ListingModel.findOne({ _id: req.params.id, seller: req.userId });
   if (!listing) return res.status(404).json({ message: "Post not found" });
@@ -13,7 +12,6 @@ const updateListing = async (req, res) => {
 
   Object.assign(listing, {
     ...details,
-    // Fields the form left out are cleared
     description: details.description ?? "",
     reasonNote: details.reasonNote ?? "",
     originalPrice: details.originalPrice,

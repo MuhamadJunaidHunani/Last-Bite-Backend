@@ -28,7 +28,6 @@ const inDays = (days) => new Date(Date.now() + days * DAY);
 
 const argument = (name) => process.argv.find((item) => item.startsWith(`--${name}=`))?.split("=")[1];
 
-// Where to put the demo shops: the options, else your own shop, else central Karachi
 const findCentre = async () => {
   if (argument("lat") && argument("lng")) return { lat: Number(argument("lat")), lng: Number(argument("lng")), city: argument("city") ?? "Karachi" };
 
@@ -38,7 +37,6 @@ const findCentre = async () => {
   return { lat: 24.8607, lng: 67.0011, city: argument("city") ?? "Karachi" };
 };
 
-// name, kind of shop, position (km north, km east), then what they have
 const meals = (title, extra) => ({ title, category: "meals", preparedAt: inHours(-1), availableUntil: inHours(8), ...extra });
 
 const SHOPS = [
@@ -167,7 +165,6 @@ const clear = async () => {
 
 const seed = async () => {
   const centre = await findCentre();
-  // About 111 km to a degree
   const point = ([north, east]) => ({ lat: centre.lat + north / 111, lng: centre.lng + east / (111 * Math.cos((centre.lat * Math.PI) / 180)) });
   const password = await generateHash(PASSWORD);
 
@@ -207,7 +204,6 @@ const seed = async () => {
 
     for (const item of shop.items) {
       const { photo, ...details } = item;
-      // The same rules the app follows, so the demo cannot drift from them
       const { error, value } = listingSchema.validate({ safetyConfirmed: true, ...details }, { errors: { wrap: { label: false } } });
       if (error) throw new Error(`${shop.name} - ${item.title}: ${error.details[0].message}`);
       const { safetyConfirmed, ...checked } = value;
@@ -227,7 +223,6 @@ const seed = async () => {
     }
   }
 
-  // A demo buyer with some history, so the orders and impact screens have something to show
   const buyer = await UserModel.create({
     name: "Demo Buyer",
     email: "demo.buyer@example.com",

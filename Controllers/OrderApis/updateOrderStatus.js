@@ -4,7 +4,6 @@ const { moveOrder, releaseStock } = require("../../Services/Orders");
 const { presentOrder, orderNumber } = require("../../Utils/Present");
 const { TRANSITIONS, RELEASED_STATUSES } = require("../../Utils/OrderStatus");
 
-// What the other side is told
 const messages = {
   accepted: ["Order confirmed", (order, shop) => `${shop} confirmed your order ${orderNumber(order)}.`],
   rejected: ["Order declined", (order, shop) => `${shop} could not take order ${orderNumber(order)}.${order.reason ? ` ${order.reason}` : ""}`],
@@ -27,7 +26,6 @@ const updateOrderStatus = async (req, res) => {
     return res.status(409).json({ message: "This order can no longer be changed that way" });
   }
 
-  // Proof that the right person has the food
   if (status === "completed" && code !== order.code) {
     return res.status(400).json({ message: "That code does not match. Ask the customer for their code." });
   }

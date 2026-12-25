@@ -1,5 +1,3 @@
-// The "Recommended" order: food that is about to be wasted, close by and good value comes first.
-// Each part is between 0 and 1.
 const WEIGHTS = { urgency: 0.3, closeness: 0.25, value: 0.2, rating: 0.1, taste: 0.1, freshness: 0.05 };
 
 const HOUR = 3600000;

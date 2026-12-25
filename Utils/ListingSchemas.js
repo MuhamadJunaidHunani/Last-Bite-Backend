@@ -18,7 +18,6 @@ const listingSchema = Joi.object({
     .valid(...Object.keys(FOOD_CATEGORIES))
     .required()
     .label("Category"),
-  // A new picture, one already uploaded (its link or id), or null to remove it
   photo: picture.allow(null).label("Photo"),
   photoId: Joi.alternatives(id, Joi.string().uri({ scheme: ["https"] }).max(300)),
   tags: Joi.array()
@@ -56,7 +55,6 @@ const listingSchema = Joi.object({
   if (until > now + MAX_DAYS * DAY) return fail(`Food can be listed for at most ${MAX_DAYS} days`);
 
   const maxHours = MAX_HOURS[value.category];
-  // A minute of slack for the time spent filling in the form
   if (maxHours && until - Math.max(from, now) > maxHours * HOUR + 60000) return fail(`${label} can be offered for at most ${maxHours} hours`);
 
   if (value.bestBefore && value.bestBefore.getTime() <= now) return fail("This food is past its best before date");
@@ -87,9 +85,7 @@ const listingFilterSchema = Joi.object({
   mode: Joi.string().valid("donate", "sell"),
   maxPrice: Joi.number().min(0),
   minDiscount: Joi.number().min(0).max(100),
-  // Food must have every one of these tags
   diet: csv(FOOD_TAGS),
-  // and none of these
   avoid: csv(FOOD_TAGS),
   delivery: Joi.boolean(),
   maxKm: Joi.number().positive().max(20000),

@@ -5,7 +5,6 @@ const notify = require("../../Services/Notify");
 const rateOrder = async (req, res) => {
   const { stars, comment = "" } = req.body;
 
-  // Matches only once, so a shop cannot be rated twice for one order
   const order = await OrderModel.findOneAndUpdate(
     { _id: req.params.id, buyer: req.userId, status: "completed", "rating.stars": { $exists: false } },
     { rating: { stars, comment, at: new Date() } },

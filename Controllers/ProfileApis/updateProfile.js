@@ -17,7 +17,6 @@ const updateProfile = async (req, res) => {
   if (phone !== undefined && !isSeller) user.phone = phone;
   if (preferences && !isSeller) user.preferences = preferences;
 
-  // A shop needs an address; a buyer only a city
   if (location) {
     const { error, value } = (isSeller ? sellerLocation : buyerLocation).validate(location, { errors: { wrap: { label: false } } });
     if (error) return res.status(400).json({ message: error.details[0].message });
@@ -38,7 +37,6 @@ const updateProfile = async (req, res) => {
 
   await user.save();
 
-  // Food already listed moves with the shop
   if (location && isSeller) await ListingModel.updateMany({ seller: user._id, status: "active" }, { location: user.location });
 
   return res.status(200).json({ message: "Saved", data: user });

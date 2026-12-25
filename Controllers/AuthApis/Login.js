@@ -2,7 +2,6 @@ const UserModel = require("../../Models/UserModel");
 const { compareHash } = require("../../Utils/BCrypt");
 const { generateJwtToken } = require("../../Utils/Jwt");
 
-// One sign-in for everyone; the account's own role decides where the app sends them
 const loginUser = async (req, res) => {
   const { email, password } = req.body;
 

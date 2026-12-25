@@ -6,7 +6,6 @@ const { OPEN_STATUSES } = require("../../Utils/OrderStatus");
 const sum = (values) => Math.round(values.reduce((total, value) => total + (value || 0), 0) * 100) / 100;
 const quantityOf = (order, filter = () => true) => sum(order.items.filter(filter).map((item) => item.quantity));
 
-// The good this account has done, counted from completed orders only
 const getStats = async (req, res) => {
   const role = req.userRole === ROLES.SELLER ? "seller" : "buyer";
   const orders = await OrderModel.find({ [role]: req.userId, status: "completed" });

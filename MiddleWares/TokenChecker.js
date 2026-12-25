@@ -1,6 +1,5 @@
 const { verifyJwt } = require("../Utils/Jwt");
 
-// Sets req.userId and req.userRole. (req.query is read-only in Express 5.)
 const tokenChecker = (req, res, next) => {
   const token = req.headers.authorization?.split(" ")[1];
 

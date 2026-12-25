@@ -10,7 +10,6 @@ const discountOf = ({ mode, price, originalPrice }) => {
   return originalPrice > price ? Math.round((1 - price / originalPrice) * 100) : 0;
 };
 
-// Home kitchens show only the neighbourhood until something is ordered
 const publicPlace = (location, type) => {
   if (!location) return null;
   if (!HIDDEN_ADDRESS_TYPES.includes(type)) return { address: location.address, city: location.city, lat: location.lat, lng: location.lng };
@@ -19,7 +18,6 @@ const publicPlace = (location, type) => {
   return { city: location.city, lat: round(location.lat), lng: round(location.lng), approximate: true };
 };
 
-// What anyone may see about a shop. `seller` is a user document.
 const presentShop = (seller) => ({
   _id: seller._id,
   name: seller.business.name,
@@ -33,7 +31,6 @@ const presentShop = (seller) => ({
   city: seller.location?.city,
 });
 
-// `listing.seller` must be populated with `business`
 const presentListing = (listing, viewerPoint) => {
   const { business } = listing.seller;
   const km = distanceKm(viewerPoint, listing.location);
@@ -71,7 +68,6 @@ const presentListing = (listing, viewerPoint) => {
   };
 };
 
-// `order.buyer` and `order.seller` must be populated. Only the buyer gets the pickup code.
 const presentOrder = (order, role) => ({
   _id: order._id,
   number: orderNumber(order),
@@ -98,7 +94,6 @@ const presentOrder = (order, role) => ({
     ...presentShop(order.seller),
     phone: order.seller.business.phone,
     pickupNote: order.seller.business.pickupNote,
-    // Ordering reveals the exact address, home kitchens included
     place: order.seller.location,
   },
 });

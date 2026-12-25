@@ -1,4 +1,3 @@
-// Kinds of places that can share food. The frontend has the same list in Enums/BusinessTypes.js.
 const BUSINESS_TYPES = [
   "restaurant",
   "fast_food",
@@ -36,7 +35,6 @@ const FOOD_CATEGORIES = {
   other: "Other food",
 };
 
-// Why the food is going cheap or free. Buyers see this first.
 const REASONS = {
   closing_time: "Shop is closing",
   unsold_today: "Made today, not sold",
@@ -52,11 +50,9 @@ const REASONS = {
 const FOOD_TAGS = ["halal", "vegetarian", "vegan", "spicy", "contains_nuts", "contains_dairy", "contains_eggs", "contains_gluten"];
 const UNITS = ["portions", "plates", "items", "boxes", "bags", "packs", "dozen", "kg", "litres"];
 
-// How long each kind of food may stay on offer, in hours. Cooked food goes off quickly.
 const MAX_HOURS = { meals: 12, snacks: 24, surprise: 24, bread: 48, meat: 48, bakery: 96 };
 const MAX_DAYS = 90;
 
-// Private homes: the exact address is only shown after ordering
 const HIDDEN_ADDRESS_TYPES = ["home_kitchen"];
 
 module.exports = { BUSINESS_TYPES, REASONS, FOOD_CATEGORIES, FOOD_TAGS, UNITS, MAX_HOURS, MAX_DAYS, HIDDEN_ADDRESS_TYPES };

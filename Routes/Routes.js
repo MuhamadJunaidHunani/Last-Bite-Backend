@@ -38,7 +38,6 @@ const { ROLES } = require("../Utils/Roles");
 const buyer = [tokenChecker, requireRole(ROLES.BUYER)];
 const seller = [tokenChecker, requireRole(ROLES.SELLER)];
 
-// account
 routes.post("/signup", authLimiter, validate(signupSchema), signupUser);
 routes.post("/login", authLimiter, validate(loginSchema), loginUser);
 routes.get("/get-me", tokenChecker, getMe);
@@ -46,7 +45,6 @@ routes.patch("/me", tokenChecker, validate(profileSchema), updateProfile);
 routes.patch("/me/password", authLimiter, tokenChecker, validate(passwordSchema), changePassword);
 routes.get("/me/stats", tokenChecker, getStats);
 
-// food
 routes.get("/listings", buyer, validateQuery(listingFilterSchema), getListings);
 routes.get("/listings/mine", seller, getMyListings);
 routes.get("/listings/:id", buyer, validateId, getListing);
@@ -54,19 +52,16 @@ routes.post("/listings", seller, validate(listingSchema), createListing);
 routes.patch("/listings/:id", seller, validateId, validate(listingSchema), updateListing);
 routes.patch("/listings/:id/close", seller, validateId, closeListing);
 
-// shops
 routes.get("/favorites", buyer, getFavorites);
 routes.get("/shops/:id", buyer, validateId, getShop);
 routes.post("/shops/:id/favorite", buyer, validateId, toggleFavorite);
 
-// orders
 routes.post("/orders", buyer, validate(orderSchema), createOrder);
 routes.get("/orders", tokenChecker, getOrders);
 routes.get("/orders/:id", tokenChecker, validateId, getOrder);
 routes.patch("/orders/:id/status", tokenChecker, validateId, validate(statusSchema), updateOrderStatus);
 routes.post("/orders/:id/rating", buyer, validateId, validate(ratingSchema), rateOrder);
 
-// notifications
 routes.get("/notifications", tokenChecker, getNotifications);
 routes.patch("/notifications/read", tokenChecker, readNotifications);
 
