@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
-const connectDb = require("./Services/ConnectDb");
+const { connectDb } = require("./Services/ConnectDb");
 const { routes } = require("./Routes/Routes");
 const { rateLimiter } = require("./MiddleWares/RateLimiter");
 const errorHandler = require("./MiddleWares/ErrorHandler");
@@ -23,7 +23,13 @@ app.use(cors({ origin: process.env.CLIENT_URL || "*" }));
 app.use(express.json({ limit: "2mb" }));
 app.use(morgan(isProduction ? "combined" : "dev"));
 
-connectDb(process.env.MONGO_URI);
+connectDb();
+
+// On a serverless host a request can arrive before the database is connected, so wait for it
+app.use("/api/v1", async (req, res, next) => {
+  if ((await connectDb()) || req.path === "/health") return next();
+  return res.status(503).json({ message: "The server cannot reach its database right now. Please try again shortly." });
+});
 
 // Before the rate limiter: one page can show many pictures
 app.get("/api/v1/images/:id", validateId, getImage);

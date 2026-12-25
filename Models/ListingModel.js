@@ -12,7 +12,8 @@ const ListingSchema = new mongoose.Schema(
     // The form insists on a reason; not required here, so posts made before it existed stay valid
     reason: { type: String, enum: Object.keys(REASONS) },
     reasonNote: { type: String, trim: true },
-    photo: { type: mongoose.Schema.Types.ObjectId, ref: "image" },
+    // An imgbb link, or the id of a picture kept in the database
+    photo: { type: String },
     tags: [{ type: String, enum: FOOD_TAGS }],
     unit: { type: String, enum: UNITS, required: true },
     quantity: { type: Number, required: true, min: 0 },

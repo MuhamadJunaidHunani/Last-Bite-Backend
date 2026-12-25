@@ -18,9 +18,9 @@ const listingSchema = Joi.object({
     .valid(...Object.keys(FOOD_CATEGORIES))
     .required()
     .label("Category"),
-  // A new picture, the id of one already uploaded, or null to remove it
+  // A new picture, one already uploaded (its link or id), or null to remove it
   photo: picture.allow(null).label("Photo"),
-  photoId: id,
+  photoId: Joi.alternatives(id, Joi.string().uri({ scheme: ["https"] }).max(300)),
   tags: Joi.array()
     .items(Joi.string().valid(...FOOD_TAGS))
     .unique()

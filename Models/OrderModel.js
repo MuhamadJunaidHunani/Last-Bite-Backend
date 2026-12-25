@@ -10,7 +10,7 @@ const ItemSchema = new mongoose.Schema(
     listing: { type: ObjectId, ref: "listing", required: true },
     title: String,
     category: String,
-    photo: ObjectId,
+    photo: String,
     unit: String,
     quantity: { type: Number, required: true, min: 1 },
     price: Number,

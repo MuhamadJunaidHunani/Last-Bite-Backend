@@ -3,7 +3,8 @@ const LocationSchema = require("./LocationSchema");
 const { ROLES } = require("../Utils/Roles");
 const { BUSINESS_TYPES } = require("../Utils/Constants");
 
-const image = { type: mongoose.Schema.Types.ObjectId, ref: "image" };
+// An imgbb link, or the id of a picture kept in the database
+const image = { type: String };
 
 // Only sellers have this
 const BusinessSchema = new mongoose.Schema(

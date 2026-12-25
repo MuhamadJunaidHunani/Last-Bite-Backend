@@ -9,6 +9,19 @@ npm run dev
 
 Copy `.env.example` to `.env` and set `MONGO_URI` and `JWT_SECRET`. Health check: `GET /api/v1/health`.
 
+## Deploy (Vercel)
+
+The `.env` file is not pushed to GitHub, so set these in the Vercel project under Settings, Environment Variables, then redeploy:
+
+| Name                | Value                                        |
+| ------------------- | -------------------------------------------- |
+| `MONGO_URI`         | the MongoDB connection string                |
+| `JWT_SECRET`        | a long random string                         |
+| `IMAGE_BB_API_KEY`  | key from api.imgbb.com                       |
+| `CLIENT_URL`        | https://last-bite-food.vercel.app (no slash) |
+
+In Atlas, Network Access must allow `0.0.0.0/0`. Then open `/api/v1/health`: it should say `connected`, and it names what is wrong if not.
+
 ## Demo data
 
 ```bash

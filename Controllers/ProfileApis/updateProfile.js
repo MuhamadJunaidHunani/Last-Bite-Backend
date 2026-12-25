@@ -1,7 +1,6 @@
 const UserModel = require("../../Models/UserModel");
 const ListingModel = require("../../Models/ListingModel");
-const ImageModel = require("../../Models/ImageModel");
-const { saveImage } = require("../../Services/Images");
+const { saveImage, removeImage } = require("../../Services/Images");
 const { buyerLocation, sellerLocation } = require("../../Utils/AccountSchemas");
 const { ROLES } = require("../../Utils/Roles");
 
@@ -33,7 +32,7 @@ const updateProfile = async (req, res) => {
       if (picture === undefined) continue;
       const previous = user.business[key];
       user.business[key] = picture ? await saveImage(picture, user._id) : undefined;
-      if (previous) await ImageModel.deleteOne({ _id: previous });
+      await removeImage(previous);
     }
   }
 
